@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A1 Cabs - Demo | Full Django App: http://127.0.0.1:8000/</title>
+    <meta name="description" content="A1 Cabs - Best car rental and taxi service in Toli Chowki, Hyderabad. Book Innova, Ertiga, Dzire for local and outstation trips. Professional drivers, best prices.">
+    <meta name="keywords" content="car rental, taxi service, Hyderabad, Toli Chowki, Innova rental, outstation taxi, airport transfer, A1 Cabs">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #ed8936;
+            --primary-dark: #ea580c;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --gray: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background: #fff;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        header {
+            height: 80px;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--primary);
+            font-size: 32px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1920') center/cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 52px;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span {
+            color: var(--primary);
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #f59e0b 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(237, 137, 54, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+
+        /* Booking Form */
+        .booking-form-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .booking-form-wrapper h3 {
+            color: var(--dark);
+            font-size: 24px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(237, 137, 54, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .form-message {
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .form-message.success {
+            background: #dcfce7;
+            color: #166534;
+            display: block;
+        }
+
+        .form-message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            display: block;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 17px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services */
+        .services {
+            background: var(--light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .service-icon i {
+            font-size: 28px;
+            color: var(--primary-dark);
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Vehicles */
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .vehicle-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .vehicle-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .vehicle-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .vehicle-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .vehicle-info {
+            padding: 25px;
+        }
+
+        .vehicle-info h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .vehicle-features {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .vehicle-features span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .vehicle-features i {
+            color: var(--primary);
+        }
+
+        .vehicle-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .price span {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        .btn-book {
+            padding: 10px 25px;
+            font-size: 14px;
+        }
+
+        /* Packages */
+        .packages {
+            background: var(--dark);
+            color: white;
+        }
+
+        .packages .section-title h2 {
+            color: white;
+        }
+
+        .packages .section-title p {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .package-card {
+            background: var(--dark-light);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .package-image {
+            position: relative;
+            height: 200px;
+        }
+
+        .package-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .package-price {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .package-info {
+            padding: 25px;
+        }
+
+        .package-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .package-duration {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .package-info p {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .package-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .highlight-tag {
+            background: rgba(237, 137, 54, 0.2);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        /* Why Choose Us */
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .why-us-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .why-us-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .why-us-icon i {
+            font-size: 24px;
+            color: var(--primary-dark);
+        }
+
+        .why-us-item h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .why-us-item p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .testimonial-card p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 18px;
+        }
+
+        .author-info h4 {
+            font-size: 15px;
+            color: var(--dark);
+        }
+
+        .author-info span {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, #f59e0b 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 40px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 30px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .cta .btn-white {
+            background: white;
+            color: var(--primary);
+        }
+
+        .cta .btn-white:hover {
+            background: rgba(255,255,255,0.9);
+        }
+
+        .cta .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-about .logo {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-about p {
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul a {
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul a:hover {
+            color: var(--primary);
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+        }
+
+        .contact-info i {
+            color: var(--primary);
+            margin-top: 4px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 25px;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+        }
+
+        /* Floating Buttons */
+        .floating-buttons {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp {
+            background: #25d366;
+        }
+
+        .whatsapp:hover {
+            background: #20b857;
+        }
+
+        .call-now {
+            background: var(--primary);
+        }
+
+        .call-now:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+            padding: 140px 0 80px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1920') center/cover;
+            opacity: 0.3;
+        }
+
+        .page-header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info-wrapper h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .contact-info-wrapper > p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon i {
+            font-size: 20px;
+            color: var(--primary-dark);
+        }
+
+        .contact-details h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .contact-details a:hover {
+            color: var(--primary);
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25d366;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            background: #20b857;
+            transform: translateY(-2px);
+        }
+
+        .contact-form-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .contact-form-wrapper h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+
+        /* Map */
+        .map-section {
+            height: 400px;
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .vehicles-grid,
+            .packages-grid,
+            .testimonials-grid,
+            .why-us-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 25px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid,
+            .vehicles-grid,
+            .packages-grid,
+            .testimonials-grid,
+            .why-us-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+<a href="#" class="logo">
+<img src="https://file.aiquickdraw.com/imgcompressed/img/compressed_22441d5743ae75fba0cbe669453c8401.webp" alt="A1 Travels Logo">
+</a>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#vehicles">Vehicles</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                    <li><a href="#booking">Booking</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <div class="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1> A1 <span> Cabs </span> Hyderabad</h1>
+                    <p>Reliable taxi service with professional drivers for local trips, airport transfers, and outstation travel. Book your comfortable ride today!</p>
+                    
+                    <div class="hero-buttons">
+                        <a href="#booking" class="btn btn-primary">Book Now</a>
+                        <a href="#vehicles" class="btn btn-secondary">View Vehicles</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">5000+</span>
+                            <span class="stat-label">Happy Customers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">Vehicles</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-form-wrapper">
+                    <h3>Quick Booking</h3>
+                    <form id="heroBookingForm">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="heroName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="heroPhone" placeholder="Enter phone number" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Pickup Location</label>
+                                <input type="text" id="heroPickup" placeholder="Enter pickup location" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Destination</label>
+                                <input type="text" id="heroDestination" placeholder="Enter destination" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Select Vehicle</label>
+                                <select id="heroVehicle" required>
+                                    <option value="">Select Vehicle</option>
+                                    <option value="Innova Crysta">Innova Crysta</option>
+                                    <option value="Innova">Innova</option>
+                                    <option value="Swift Dzire">Swift Dzire</option>
+                                    <option value="Ertiga">Ertiga</option>
+                                    <option value="Toyota Etios">Toyota Etios</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Travel Date</label>
+                                <input type="date" id="heroDate" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary form-submit">Book Now</button>
+                        <div class="form-message" id="heroMessage"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>We offer a wide range of travel services to meet all your transportation needs</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card animate">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Airport Transfer</h3>
+                    <p>24/7 airport pickup and drop service in all major cities</p>
+                </div>
+
+                <div class="service-card animate delay-1">
+                    <div class="service-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Local Trips</h3>
+                    <p>Explore Hyderabad city with comfortable taxis</p>
+                </div>
+
+                <div class="service-card animate delay-2">
+                    <div class="service-icon">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h3>Outstation Trips</h3>
+                    <p>Travel to Goa, Bangalore, Ooty, Mumbai and more</p>
+                </div>
+
+                <div class="service-card animate delay-3">
+                    <div class="service-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Wedding Events</h3>
+                    <p>Special packages for wedding and corporate events</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vehicles Section -->
+    <section class="section" id="vehicles">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Vehicles</h2>
+                <p>Choose from our wide range of well-maintained vehicles</p>
+            </div>
+
+            <div class="vehicles-grid">
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                     <img src="https://static-cdn.cars24.com/prod/new-car-cms/Toyota_Innova_Crysta_exterior_9_6c3f5e4a72.png?w=640&dpr=3&optimize=low&format=auto&quality=50" alt="Innova Crysta">
+                        <span class="vehicle-badge"></span>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Innova Crysta</h3>
+                        <div class="vehicle-features">
+                            <span><i class="fas fa-user"></i> 6 Seats</span>
+                            <span><i class="fas fa-suitcase"></i> 4 Luggage</span>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price"> 8 hrs 80km <span>/hours</span></div>
+                            <a href="#booking" class="btn btn-primary btn-book">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://i.pinimg.com/736x/da/97/3b/da973ba7892cfaa37e924af3f1368f14.jpg" alt="Innova">
+                        <span class="vehicle-badge"></span>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Innova</h3>
+                        <div class="vehicle-features">
+                            <span><i class="fas fa-user"></i> 6 Seats</span>
+                            <span><i class="fas fa-suitcase"></i> 4 Luggage</span>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price">8hrs 80km <span>/hours</span></div>
+                            <a href="#booking" class="btn btn-primary btn-book">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://media.zigcdn.com/media/model/2025/Jul/model-extimg-1037766383_600x400.jpg" alt="Swift Dzire">
+                        <span class="vehicle-badge"></span>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Swift Dzire</h3>
+                        <div class="vehicle-features">
+                            <span><i class="fas fa-user"></i> 4 Seats</span>
+                            <span><i class="fas fa-suitcase"></i> 2 Luggage</span>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price"> 8hrs 80km <span>/hours</span></div>
+                            <a href="#booking" class="btn btn-primary btn-book">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://w0.peakpx.com/wallpaper/723/817/HD-wallpaper-suzuki-ertiga-minivans-2019-cars-parking-japanese-cars-2019-suzuki-ertiga-suzuki.jpg" alt="Ertiga">
+                        <span class="vehicle-badge"></span>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Ertiga</h3>
+                        <div class="vehicle-features">
+                            <span><i class="fas fa-user"></i> 6 Seats</span>
+                            <span><i class="fas fa-suitcase"></i> 3 Luggage</span>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price">8hrs 80km <span>/hours</span></div>
+                            <a href="#booking" class="btn btn-primary btn-book">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://wallpapercave.com/wp/wp9332442.jpg" alt="Toyota Etios">
+                        <span class="vehicle-badge"></span>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Toyota Etios</h3>
+                        <div class="vehicle-features">
+                            <span><i class="fas fa-user"></i> 4 Seats</span>
+                            <span><i class="fas fa-suitcase"></i> 2 Luggage</span>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price">8hrs 80km <span>/hours</span></div>
+                            <a href="#booking" class="btn btn-primary btn-book">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vehicle-card">
+                    <div class="vehicle-image">
+                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500" alt="Crysta">
+                        <span class="vehicle-badge"></span>
+                    </div>
+                    <div class="vehicle-info">
+                        <h3>Prime SUV</h3>
+                        <div class="vehicle-features">
+                            <span><i class="fas fa-user"></i> 6 Seats</span>
+                            <span><i class="fas fa-suitcase"></i> 5 Luggage</span>
+                        </div>
+                        <div class="vehicle-price">
+                            <div class="price">8hrs 80km <span>/hours</span></div>
+                            <a href="#booking" class="btn btn-primary btn-book">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="section packages" id="packages">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular Tour Packages</h2>
+                <p>Explore our curated travel packages for unforgettable journeys</p>
+            </div>
+
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1665681540638-155e4c81ae7a?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c3Jpc2FpbGFtfGVufDB8fDB8fHww" alt="Srisailam">
+                        <span class="package-price">₹15,000 - ₹20,000</span>
+                    </div>
+                    <div class="package-info">
+                        <h3>Hyderabad to Srisailam</h3>
+                        <div class="package-duration">
+                            <i class="far fa-clock"></i>
+                            4 Days / 3 Nights
+                        </div>
+                        <p>Enjoy the beautiful nature of Srisailam with our comfortable taxi service.</p>
+                        <div class="package-highlights">
+                            <span class="highlight-tag">down stair temple</span>
+                            <span class="highlight-tag">beautiful nature</span>
+                            <span class="highlight-tag">Dudhsagar Falls</span>
+                        </div>
+                        <a href="#booking" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1565018054866-968e244671af?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8YmFuZ2Fsb3JlfGVufDB8fDB8fHww" alt="Bangalore">
+                        <span class="package-price">₹12,000 - ₹15,000</span>
+                    </div>
+                    <div class="package-info">
+                        <h3>Hyderabad to Bangalore</h3>
+                        <div class="package-duration">
+                            <i class="far fa-clock"></i>
+                            3 Days / 2 Nights
+                        </div>
+                        <p>Explore the Silicon Valley of India. Visit IT parks and shopping malls.</p>
+                        <div class="package-highlights">
+                            <span class="highlight-tag">Bangalore Palace</span>
+                            <span class="highlight-tag">Lalbagh</span>
+                            <span class="highlight-tag">MG Road</span>
+                        </div>
+                        <a href="#booking" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1638886540342-240980f60d25?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8b290eSUyQyUyMGluZGlhfGVufDB8fDB8fHww" alt="Ooty">
+                        <span class="package-price">₹15,000 - ₹20,000</span>
+                    </div>
+                    <div class="package-info">
+                        <h3>Hyderabad to Ooty</h3>
+                        <div class="package-duration">
+                            <i class="far fa-clock"></i>
+                            4 Days / 3 Nights
+                        </div>
+                        <p>Experience the Queen of Hills. Visit tea gardens and botanical gardens.</p>
+                        <div class="package-highlights">
+                            <span class="highlight-tag">Tea Gardens</span>
+                            <span class="highlight-tag">Ooty Lake</span>
+                            <span class="highlight-tag">Doddabetta</span>
+                        </div>
+                        <a href="#booking" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1741004437852-b5364488b628?mark=https%3A%2F%2Fimages.unsplash.com%2Fopengraph%2Flogo.png&mark-w=64&mark-align=top%2Cleft&mark-pad=50&h=630&w=1200&crop=faces%2Cedges&blend-w=1&blend=000000&blend-mode=normal&blend-alpha=10&auto=format&fit=crop&q=60&ixid=M3wxMjA3fDB8MXxhbGx8fHx8fHx8fHwxNzczMDEzODAxfA&ixlib=rb-4.1.0" alt="Tirupati">
+                        <span class="package-price">₹6,000 - ₹10,000</span>
+                    </div>
+                    <div class="package-info">
+                        <h3>Hyderabad to Tirupati</h3>
+                        <div class="package-duration">
+                            <i class="far fa-clock"></i>
+                            2 Days / 1 Night
+                        </div>
+                        <p>Visit the famous Tirumala Temple and seek blessings.</p>
+                        <div class="package-highlights">
+                            <span class="highlight-tag">Tirumala Temple</span>
+                            <span class="highlight-tag">Silathoranam</span>
+                            <span class="highlight-tag">Talakona</span>
+                        </div>
+                        <a href="#booking" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=500" alt="Mumbai">
+                        <span class="package-price">₹22,000 - ₹25,000</span>
+                    </div>
+                    <div class="package-info">
+                        <h3>Hyderabad to Mumbai</h3>
+                        <div class="package-duration">
+                            <i class="far fa-clock"></i>
+                            5 Days / 4 Nights
+                        </div>
+                        <p>Experience the Financial Capital of India. Visit Bollywood and Gateway of India.</p>
+                        <div class="package-highlights">
+                            <span class="highlight-tag">Gateway</span>
+                            <span class="highlight-tag">Marine Drive</span>
+                            <span class="highlight-tag">Juhu Beach</span>
+                        </div>
+                        <a href="#booking" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="package-card">
+                    <div class="package-image">
+                        <img src="https://s7ap1.scene7.com/is/image/incredibleindia/warangal-fort-warangal-telangana-1-attr-hero?qlt=82&ts=1726653479730" alt="Warangal">
+                        <span class="package-price">₹6,000 - ₹10,000</span>
+                    </div>
+                    <div class="package-info">
+                        <h3>Hyderabad to Warangal</h3>
+                        <div class="package-duration">
+                            <i class="far fa-clock"></i>
+                            2 Days / 1 Night
+                        </div>
+                        <p>Visit the ancient city of Warangal with its rich heritage and temples.</p>
+                        <div class="package-highlights">
+                            <span class="highlight-tag">Warangal Fort</span>
+                            <span class="highlight-tag">Thousand Pillars</span>
+                            <span class="highlight-tag">Laknavaram</span>
+                        </div>
+                        <a href="#booking" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose A1 Travels</h2>
+                <p>We strive to provide the best travel experience for our customers</p>
+            </div>
+
+            <div class="why-us-grid">
+                <div class="why-us-item">
+                    <div class="why-us-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h3>Verified Drivers</h3>
+                        <p>All our drivers are verified, professional, and experienced with excellent knowledge of routes.</p>
+                    </div>
+                </div>
+
+                <div class="why-us-item">
+                    <div class="why-us-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div>
+                        <h3>Well-Maintained Fleet</h3>
+                        <p>Our vehicles are regularly serviced and maintained to ensure a safe and comfortable journey.</p>
+                    </div>
+                </div>
+
+                <div class="why-us-item">
+                    <div class="why-us-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div>
+                        <h3>24/7 Customer Support</h3>
+                        <p>Our customer support team is available round the clock to assist you with any queries.</p>
+                    </div>
+                </div>
+
+                <div class="why-us-item">
+                    <div class="why-us-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h3>Easy Booking</h3>
+                        <p>Book your ride in just a few clicks through our online booking system or call us directly.</p>
+                    </div>
+                </div>
+
+                <div class="why-us-item">
+                    <div class="why-us-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div>
+                        <h3>Pan India Service</h3>
+                        <p>We provide taxi services across India with pickup and drop at your desired locations.</p>
+                    </div>
+                </div>
+
+                <div class="why-us-item">
+                    <div class="why-us-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div>
+                        <h3>Best Prices</h3>
+                        <p>Competitive pricing with no hidden charges. Get the best value for your money.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+                <p>Don't just take our word for it - hear from our satisfied customers</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Excellent service! Professional drivers and well-maintained vehicles. Highly recommended for airport transfers and outstation trips."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">R</div>
+                        <div class="author-info">
+                            <h4>Rajesh Kumar</h4>
+                            <span>Hyderabad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Very reliable taxi service. Booked for airport transfer, everything was smooth. Drivers are punctual and courteous."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">P</div>
+                        <div class="author-info">
+                            <h4>Priya Sharma</h4>
+                            <span>Secunderabad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Best travel service in Hyderabad. Fair pricing and great customer support. Will definitely use again!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div class="author-info">
+                            <h4>Mohammad Ahmed</h4>
+                            <span>Toli Chowki</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="section" id="booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>Online Booking</h2>
+                <p>Book your ride or travel package in just a few clicks</p>
+            </div>
+
+            <div style="max-width: 700px; margin: 0 auto;">
+                <div class="booking-form-wrapper">
+                    <form id="mainBookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="bookingName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="bookingPhone" placeholder="Enter phone number" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Pickup Location</label>
+                                <input type="text" id="bookingPickup" placeholder="Enter pickup location" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Destination</label>
+                                <input type="text" id="bookingDestination" placeholder="Enter destination" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Select Vehicle</label>
+                                <select id="bookingVehicle" required>
+                                    <option value="">Select Vehicle</option>
+                                    <option value="Innova Crysta">Innova Crysta </option>
+                                    <option value="Innova">Innova </option>
+                                    <option value="Swift Dzire">Swift Dzire </option>
+                                    <option value="Ertiga">Ertiga </option>
+                                    <option value="Toyota Etios">Toyota Etios </option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Travel Date</label>
+                                <input type="date" id="bookingDate" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email (Optional)</label>
+                            <input type="email" id="bookingEmail" placeholder="Enter email address">
+                        </div>
+                        <div class="form-group">
+                            <label>Additional Notes</label>
+                            <textarea id="bookingNotes" rows="3" placeholder="Any special requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary form-submit">Submit Booking</button>
+                        <div class="form-message" id="bookingMessage"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Book Your Trip?</h2>
+            <p>Contact us now for the best travel experience in Hyderabad. Professional service, fair prices!</p>
+            <div class="cta-buttons">
+                <a href="tel:+919989570261" class="btn btn-white">
+                    <i class="fas fa-phone"></i> Call Now: +91 9989570261
+                </a>
+                <a href="#booking" class="btn btn-outline">Book Online</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info-wrapper">
+                    <h3>Get In Touch</h3>
+                    <p>Have questions about our services? Want to book a taxi or need a custom travel package? Contact us today!</p>
+
+                    <ul class="contact-details">
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Address</h4>
+                                <p>A1 Travels, Toli Chowki, Hyderabad, Telangana, India</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Phone</h4>
+                                <a href="tel:+917780748055">+91 9989570261</a>
+                                <p style="font-size: 12px; color: #999;">24/7 Available</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <a href="mailto:a1travels78@gmail.com">a1travels78@gmail.com</a>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Working Hours</h4>
+                                <p>24/7 Service Available</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <a href="https://wa.me/919989570261" target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="contactName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="contactPhone" placeholder="Enter phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="contactEmail" placeholder="Enter email address">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea id="contactMessage" rows="4" placeholder="Tell us about your requirements..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary form-submit">Send Message</button>
+                        <div class="form-message" id="contactMessageBox"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <section class="map-section">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.778849077828!2d78.4239!3d17.4011!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDIwJzA4LjQiTiA3OMKwMjUlMjMuNCJF!5e0!3m2!1sen!2sin!4v1650000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo">
+                        <i class="fas fa-car-side"></i>
+                        A1 <span>Travels</span>
+                    </a>
+                    <p>Premium car rental and taxi service in Hyderabad. Professional drivers, well-maintained vehicles, and best prices guaranteed.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#vehicles">Our Vehicles</a></li>
+                        <li><a href="#packages">Packages</a></li>
+                        <li><a href="#booking">Booking</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="#">Airport Transfer</a></li>
+                        <li><a href="#">Local Trips</a></li>
+                        <li><a href="#">Outstation Trips</a></li>
+                        <li><a href="#">Wedding Events</a></li>
+                        <li><a href="#">Corporate Travel</a></li>
+                    </ul>
+                </div>
+
+<div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>A1 Travels, Toli Chowki, Hyderabad<br>Telangana, India</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+91 99895 70261<br>24/7 Available</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span><a href="mailto:a1travels78@gmail.com">a1travels78@gmail.com</a></span>
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <span><a href="https://wa.me/919989570261">WhatsApp Chat</a></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>&copy; 2024 A1 Travels. All rights reserved. | Toli Chowki, Hyderabad | Designed with ❤️ for premium travel.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/919989570261?text=Hi%2C%20I%20need%20a%20taxi%20booking." target="_blank" class="float-btn whatsapp" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+919989570261" class="float-btn call-now" title="Call Now">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form handling - Local storage + email (no server needed)
+        async function handleFormSubmit(formId, messageId) {
+            const form = document.getElementById(formId);
+            const message = document.getElementById(messageId);
+            
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const nameId = formId.includes('hero') ? 'heroName' : 'bookingName';
+                const phoneId = formId.includes('hero') ? 'heroPhone' : 'bookingPhone';
+                const pickupId = formId.includes('hero') ? 'heroPickup' : 'bookingPickup';
+                const destId = formId.includes('hero') ? 'heroDestination' : 'bookingDestination';
+                const vehicleId = formId.includes('hero') ? 'heroVehicle' : 'bookingVehicle';
+                const dateId = formId.includes('hero') ? 'heroDate' : 'bookingDate';
+                const emailId = formId.includes('hero') ? '' : 'bookingEmail';
+                const notesId = formId.includes('hero') ? '' : 'bookingNotes';
+                
+                const bookingData = {
+                    name: document.getElementById(nameId).value,
+                    phone: document.getElementById(phoneId).value,
+                    pickupLocation: document.getElementById(pickupId).value,
+                    destination: document.getElementById(destId).value,
+                    vehicle: document.getElementById(vehicleId).value,
+                    travelDate: document.getElementById(dateId).value,
+                    status: 'pending',
+                    timestamp: new Date().toLocaleString()
+                };
+                
+                if (emailId) bookingData.email = document.getElementById(emailId).value;
+                if (notesId) bookingData.notes = document.getElementById(notesId).value;
+                
+                // Save to localStorage
+                let bookings = JSON.parse(localStorage.getItem('a1cabs_bookings') || '[]');
+                bookings.unshift(bookingData);
+                localStorage.setItem('a1cabs_bookings', JSON.stringify(bookings.slice(0, 50)));  // Keep last 50
+
+                message.textContent = '✅ Booking saved locally! Email opened for confirmation.';
+                message.className = 'form-message success';
+                message.style.display = 'block';
+
+                // Clean Gmail body
+                const subject = encodeURIComponent(`New A1 Cabs Booking - ${bookingData.name}`);
+                const body = encodeURIComponent([
+                    `Name: ${bookingData.name}`,
+                    `Phone: ${bookingData.phone}`,
+                    `Pickup: ${bookingData.pickupLocation}`,
+                    `Destination: ${bookingData.destination}`,
+                    `Vehicle: ${bookingData.vehicle}`,
+                    `Date: ${bookingData.travelDate}`,
+                    ...(bookingData.email ? [`Email: ${bookingData.email}`] : []),
+                    ...(bookingData.notes ? [`Notes: ${bookingData.notes}`] : [])
+                ].join('\n\n'));
+                
+                window.open(`mailto:a1travels78@gmail.com?subject=${subject}&body=${body}`, '_blank');
+                
+                setTimeout(() => form.reset(), 3000);
+            });
+        }
+
+        // Initialize forms
+        handleFormSubmit('heroBookingForm', 'heroMessage');
+        handleFormSubmit('mainBookingForm', 'bookingMessage');
+        handleFormSubmit('contactForm', 'contactMessageBox');
+
+        // View local bookings
+        window.viewBookings = () => {
+            const bookings = JSON.parse(localStorage.getItem('a1cabs_bookings') || '[]');
+            console.log('Your bookings:', bookings);
+            alert(`Saved ${bookings.length} bookings locally. Check console (F12).`);
+        };
+
+        // Set minimum date to today
+        const dateInputs = document.querySelectorAll('input[type="date"]');
+        const today = new Date().toISOString().split('T')[0];
+        dateInputs.forEach(input => {
+            input.min = today;
+        });
+
+        // Animate on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .vehicle-card, .package-card, .why-us-item, .testimonial-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
